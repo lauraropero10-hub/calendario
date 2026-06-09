@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Calendario Personal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <h1>✨ Mi Calendario Personal</h1>
+        </header>
+
+        <!-- Controles de navegación -->
+        <div class="controls">
+            <div class="date-controls">
+                <button class="btn-nav prev-year" title="Año anterior">◀◀</button>
+                <button class="btn-nav prev-month" title="Mes anterior">◀</button>
+                <div class="month-year">
+                    <h2 id="monthYear"></h2>
+                </div>
+                <button class="btn-nav next-month" title="Mes siguiente">▶</button>
+                <button class="btn-nav next-year" title="Año siguiente">▶▶</button>
+            </div>
+            <div class="picker-controls">
+                <label for="monthPicker" class="sr-only">Seleccionar mes</label>
+                <input type="month" id="monthPicker">
+                <button class="btn-today">Hoy</button>
+            </div>
+        </div>
+
+        <!-- Contenedor principal -->
+        <div class="main-content">
+            <!-- Calendario -->
+            <div class="calendar-section">
+                <div class="weekdays">
+                    <div class="weekday">Lun</div>
+                    <div class="weekday">Mar</div>
+                    <div class="weekday">Mié</div>
+                    <div class="weekday">Jue</div>
+                    <div class="weekday">Vie</div>
+                    <div class="weekday">Sab</div>
+                    <div class="weekday">Dom</div>
+                </div>
+                <div class="days" id="daysContainer"></div>
+            </div>
+
+            <!-- Panel de eventos -->
+            <div class="events-panel">
+                <div class="panel-header">
+                    <h3>Eventos</h3>
+                    <span id="selectedDate" class="selected-date">Selecciona un día</span>
+                </div>
+                <div class="events-list" id="eventsList"></div>
+                <div class="add-event-form">
+                    <input type="text" id="eventTitle" placeholder="Título del evento..." maxlength="50">
+                    <div class="event-category">
+                        <select id="eventCategory">
+                            <option value="cumpleaños">🎂 Cumpleaños</option>
+                            <option value="menstruacion">🌸 Período</option>
+                            <option value="lectura">📚 Lectura</option>
+                            <option value="examen">📝 Examen</option>
+                            <option value="presentacion">🎤 Presentación</option>
+                            <option value="trabajo">💼 Trabajo</option>
+                            <option value="otros">⭐ Otros</option>
+                        </select>
+                    </div>
+                    <textarea id="eventNote" placeholder="Añade una nota (opcional)..." rows="3" maxlength="200"></textarea>
+                    <button class="btn-add-event" disabled>Añadir evento</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar/eliminar eventos -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalEventTitle"></h3>
+            <p id="modalEventCategory"></p>
+            <p id="modalEventNote"></p>
+            <div class="modal-actions">
+                <button class="btn-delete-event">Eliminar evento</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
